@@ -32,6 +32,13 @@ export function authorized(header, token) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+/** Path of a request, or null when the target cannot be parsed (e.g. "GET //"). */
+function pathOf(req) {
+  try { return new URL(req.url, "http://localhost").pathname; } catch { return null; }
+}
+
+process.on("unhandledRejection", (err) => console.error("unhandled rejection", err));
+
 function readJson(req) {
   return new Promise((resolve, reject) => {
     let size = 0; const chunks = [];
@@ -47,9 +54,9 @@ function jsonRpcError(res, status, message) {
 }
 
 export const httpServer = http.createServer(async (req, res) => {
-  const { pathname } = new URL(req.url, "http://localhost");
+  const pathname = pathOf(req);
   if (pathname === "/health") return res.end("ok");
-  if (pathname !== "/mcp") return jsonRpcError(res, 404, "Not found");
+  if (pathname !== "/mcp") return jsonRpcError(res, pathname === null ? 400 : 404, pathname === null ? "Bad request" : "Not found");
   if (!authorized(req.headers.authorization, TOKEN)) return jsonRpcError(res, 401, "Unauthorized");
   if (req.method !== "POST") return jsonRpcError(res, 405, "Method not allowed (stateless server)");
 

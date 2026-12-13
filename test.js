@@ -16,5 +16,12 @@ await client.close();
 
 const denied = await fetch(url, { method: "POST", body: "{}", headers: { Authorization: "Bearer nope" } });
 assert.equal(denied.status, 401);
+// Regression: a request target like "//" must not crash the process.
+const net = await import("node:net");
+const rawStatus = await new Promise((resolve) => {
+  const s = net.connect(httpServer.address().port, "localhost", () => s.write("GET // HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"));
+  let d = ""; s.on("data", (c) => (d += c)); s.on("end", () => resolve(d.split(" ")[1]));
+});
+assert.equal(rawStatus, "400");
 httpServer.close();
 console.log("mcp-server: all tests passed");
