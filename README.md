@@ -1,6 +1,6 @@
 # Remote MCP server template
 
-[![Deploy on DeployVera](https://deployvera.com/badge/deploy.svg)](https://deployvera.com/register?next=%2Fclientarea%2Fdeployments%2Fnew%3Ftemplate%3Dmcp-server)
+[![Deploy on DeployVera](https://deployvera.com/badge/deploy.svg)](https://deployvera.com/register?next=%2Fclientarea%2Fdeployments%2Fnew%3Ftemplate%3Dmcp-server&utm_source=github&utm_medium=deploy-button&utm_campaign=open-source&utm_content=deployvera-template-mcp-server)
 
 A remote MCP server (Streamable HTTP) built with the official TypeScript SDK, running in its own always-on container.
 
